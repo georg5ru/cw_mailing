@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-12">
+      <h1 class="h3 mb-0">Панель сервиса рассылок</h1>
+      <p class="text-muted mb-0">Ключевые показатели по ТЗ.</p>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Всего рассылок</div>
+          <div class="display-6">{{ total_mailings }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Активных рассылок</div>
+          <div class="display-6">{{ active_mailings_count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Уникальных получателей</div>
+          <div class="display-6">{{ unique_recipients_count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      {% if user.is_authenticated %}
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-primary" href="{% url 'mailings:mailing_list' %}">Перейти к рассылкам</a>
+          <a class="btn btn-outline-primary" href="{% url 'mailings:recipient_list' %}">Получатели</a>
+          <a class="btn btn-outline-primary" href="{% url 'mailings:message_list' %}">Сообщения</a>
+        </div>
+      {% else %}
+        <div class="alert alert-info mb-0">
+          Чтобы управлять рассылками, нужно войти в систему.
+          <a href="{% url 'users:login' %}">Войти</a> или <a href="{% url 'users:register' %}">зарегистрироваться</a>.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

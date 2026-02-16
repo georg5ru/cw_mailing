@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Рассылка #{{ object.pk }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Рассылка #{{ object.pk }}</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'mailings:mailing_list' %}">Назад</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Статус</dt>
+            <dd class="col-sm-8">{{ object.get_status_display }}</dd>
+
+            <dt class="col-sm-4">Окно отправки</dt>
+            <dd class="col-sm-8">{{ object.start_time }} — {{ object.end_time }}</dd>
+
+            <dt class="col-sm-4">Активна</dt>
+            <dd class="col-sm-8">{% if object.is_active %}Да{% else %}Нет{% endif %}</dd>
+
+            <dt class="col-sm-4">Владелец</dt>
+            <dd class="col-sm-8">{{ object.owner }}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2 flex-wrap">
+        {% if object.owner == user %}
+          <a class="btn btn-outline-secondary" href="{% url 'mailings:mailing_update' object.pk %}">Редактировать</a>
+          <a class="btn btn-outline-danger" href="{% url 'mailings:mailing_delete' object.pk %}">Удалить</a>
+          <form method="post" action="{% url 'mailings:mailing_send' object.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">Запустить отправку</button>
+          </form>
+        {% endif %}
+
+        {% if perms.mailings.disable_mailings %}
+          <form method="post" action="{% url 'mailings:mailing_toggle_active' object.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-warning" type="submit">
+              {% if object.is_active %}Отключить{% else %}Включить{% endif %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h5">Сообщение</h2>
+          <div class="text-muted small mb-2">{{ object.message.subject }}</div>
+          <pre class="mb-0" style="white-space: pre-wrap;">{{ object.message.body }}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h5">Получатели ({{ object.recipients.count }})</h2>
+          <ul class="mb-0">
+            {% for r in object.recipients.all %}
+              <li>{{ r.email }}</li>
+            {% empty %}
+              <li class="text-muted">Список пуст.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

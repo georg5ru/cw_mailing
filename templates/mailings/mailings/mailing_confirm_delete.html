@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить рассылку{% endblock %}
+
+{% block content %}
+  <h1 class="h3">Удалить рассылку</h1>
+  <p class="text-muted">Вы уверены, что хотите удалить рассылку <strong>#{{ object.pk }}</strong>?</p>
+
+  <form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Удалить</button>
+    <a class="btn btn-outline-secondary" href="{% url 'mailings:mailing_detail' object.pk %}">Отмена</a>
+  </form>
+{% endblock %}
+

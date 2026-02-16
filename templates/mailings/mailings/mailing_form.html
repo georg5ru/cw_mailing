@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Редактировать рассылку{% else %}Создать рассылку{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">{% if object %}Редактировать{% else %}Создать{% endif %} рассылку</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'mailings:mailing_list' %}">Назад</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+      </form>
+      <p class="text-muted small mt-3 mb-0">
+        Важно: время начала не может быть в прошлом, а конец должен быть позже начала.
+      </p>
+    </div>
+  </div>
+{% endblock %}
+

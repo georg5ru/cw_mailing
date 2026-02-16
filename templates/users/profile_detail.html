@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Профиль</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'users:profile_edit' %}">Редактировать</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">{{ user.email }}</dd>
+        <dt class="col-sm-3">Имя</dt>
+        <dd class="col-sm-9">{{ user.first_name|default:"—" }}</dd>
+        <dt class="col-sm-3">Фамилия</dt>
+        <dd class="col-sm-9">{{ user.last_name|default:"—" }}</dd>
+        <dt class="col-sm-3">Телефон</dt>
+        <dd class="col-sm-9">{{ user.phone|default:"—" }}</dd>
+        <dt class="col-sm-3">Страна</dt>
+        <dd class="col-sm-9">{{ user.country|default:"—" }}</dd>
+      </dl>
+    </div>
+  </div>
+{% endblock %}
+

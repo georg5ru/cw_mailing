@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Попытки рассылок{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Попытки рассылок</h1>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Время</th>
+          <th>Рассылка</th>
+          <th>Получатель</th>
+          <th>Статус</th>
+          <th>Ответ сервера</th>
+          <th>Владелец</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in object_list %}
+          <tr>
+            <td>{{ a.attempt_time }}</td>
+            <td><a href="{% url 'mailings:mailing_detail' a.mailing.pk %}">#{{ a.mailing.pk }}</a></td>
+            <td>{{ a.recipient.email }}</td>
+            <td>{{ a.get_status_display }}</td>
+            <td class="text-muted">{{ a.server_response|default:"—" }}</td>
+            <td>{{ a.mailing.owner }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-muted">Попыток пока нет.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

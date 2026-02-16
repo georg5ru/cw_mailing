@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Пользователи</h1>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Активен</th>
+          <th>Персонал</th>
+          <th>Суперпользователь</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_active %}Да{% else %}Нет{% endif %}</td>
+            <td>{% if u.is_staff %}Да{% else %}Нет{% endif %}</td>
+            <td>{% if u.is_superuser %}Да{% else %}Нет{% endif %}</td>
+            <td class="text-end">
+              {% if u.pk != user.pk %}
+                <form method="post" action="{% url 'users:user_toggle_active' u.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-outline-warning" type="submit">
+                    {% if u.is_active %}Заблокировать{% else %}Разблокировать{% endif %}
+                  </button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-muted">Нет пользователей.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

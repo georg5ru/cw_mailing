@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщение{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Сообщение</h1>
+    <a class="btn btn-outline-secondary" href="{% url 'mailings:message_list' %}">Назад</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5">{{ object.subject }}</h2>
+      <div class="text-muted small mb-3">Владелец: {{ object.owner }}</div>
+      <pre class="mb-0" style="white-space: pre-wrap;">{{ object.body }}</pre>
+    </div>
+  </div>
+
+  {% if object.owner == user %}
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{% url 'mailings:message_update' object.pk %}">Редактировать</a>
+      <a class="btn btn-outline-danger" href="{% url 'mailings:message_delete' object.pk %}">Удалить</a>
+    </div>
+  {% endif %}
+{% endblock %}
+

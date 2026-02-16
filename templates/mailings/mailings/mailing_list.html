@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Рассылки{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Рассылки</h1>
+    <a class="btn btn-primary" href="{% url 'mailings:mailing_create' %}">Создать</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Статус</th>
+          <th>Окно</th>
+          <th>Активна</th>
+          <th>Владелец</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in object_list %}
+          <tr>
+            <td><a href="{% url 'mailings:mailing_detail' m.pk %}">#{{ m.pk }}</a></td>
+            <td>{{ m.get_status_display }}</td>
+            <td>{{ m.start_time }} — {{ m.end_time }}</td>
+            <td>{% if m.is_active %}Да{% else %}Нет{% endif %}</td>
+            <td>{{ m.owner }}</td>
+            <td class="text-end">
+              {% if m.owner == user %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'mailings:mailing_update' m.pk %}">Изменить</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'mailings:mailing_delete' m.pk %}">Удалить</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-muted">Рассылок пока нет.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Отчёты{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Отчёты</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'mailings:attempt_list' %}">Все попытки</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Всего попыток</div>
+          <div class="display-6">{{ attempts_total }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Успешных</div>
+          <div class="display-6">{{ attempts_success }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="text-muted">Ошибок</div>
+          <div class="display-6">{{ attempts_failed }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h5">По рассылкам</h2>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Статус</th>
+          <th>Окно</th>
+          <th>Успешно</th>
+          <th>Ошибки</th>
+          <th>Всего</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in mailings_stats %}
+          <tr>
+            <td>{{ m.pk }}</td>
+            <td>{{ m.get_status_display }}</td>
+            <td>{{ m.start_time }} — {{ m.end_time }}</td>
+            <td>{{ m.attempts_success }}</td>
+            <td>{{ m.attempts_failed }}</td>
+            <td>{{ m.attempts_total }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'mailings:mailing_detail' m.pk %}">Открыть</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-muted">У вас пока нет рассылок.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+
